@@ -7,10 +7,13 @@ import {
   Param,
   Delete,
   Req,
+  UseInterceptors,
 } from '@nestjs/common';
 import { FoodService } from './food.service';
 import { CreateFoodDto } from './dto/create-food.dto';
 import { UpdateFoodDto } from './dto/update-food.dto';
+import { CacheInterceptor } from '@nestjs/cache-manager/dist/interceptors/cache.interceptor';
+import { CacheTTL } from '@nestjs/cache-manager';
 
 @Controller('food')
 export class FoodController {
@@ -22,6 +25,8 @@ export class FoodController {
   }
 
   @Get()
+  @UseInterceptors(CacheInterceptor)
+  @CacheTTL(2000)
   findAll(@Req() req) {
     return this.foodService.findAll(req);
   }
